@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Conversor de Divisas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <main class="conversor-card">
+    
+    <!-- Encabezado -->
+    <header class="card-header">
+      <div class="titulo-grupo">
+        <div class="icono-divisa" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="1" x2="12" y2="23"></line>
+            <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+          </svg>
+        </div>
+        <div>
+          <h1>Conversor de Divisas</h1>
+          <p class="subtitulo">Cambio instantáneo de monedas</p>
+        </div>
+      </div>
+      <span class="badge-live">ONLINE</span>
+    </header>
+
+    <!-- Cuerpo del conversor -->
+    <section class="formulario-conversion">
+      
+      <!-- Entrada de monto -->
+      <div class="campo-grupo">
+        <label for="montoInput">Monto a convertir</label>
+        <div class="input-monto-wrapper">
+          <span id="simboloOrigen" class="simbolo-moneda">$</span>
+          <input 
+            type="number" 
+            id="montoInput" 
+            value="100" 
+            min="0" 
+            step="any" 
+            placeholder="0.00"
+          >
+        </div>
+      </div>
+
+      <!-- Selectores de monedas + Botón invertir -->
+      <div class="fila-monedas">
+        <div class="campo-grupo">
+          <label for="monedaOrigen">De</label>
+          <select id="monedaOrigen">
+            <option value="USD" selected>🇺🇸 USD - Dólar Estadounidense</option>
+            <option value="ARS">🇦🇷 ARS - Peso Argentino</option>
+            <option value="EUR">🇪🇺 EUR - Euro</option>
+            <option value="BRL">🇧🇷 BRL - Real Brasileño</option>
+            <option value="MXN">🇲🇽 MXN - Peso Mexicano</option>
+            <option value="CLP">🇨🇱 CLP - Peso Chileno</option>
+            <option value="UYU">🇺🇾 UYU - Peso Uruguayo</option>
+            <option value="GBP">🇬🇧 GBP - Libra Esterlina</option>
+            <option value="JPY">🇯🇵 JPY - Yen Japonés</option>
+          </select>
+        </div>
+
+        <button type="button" id="btnInvertir" class="btn-invertir" title="Invertir monedas" aria-label="Invertir monedas">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M7 16V4M7 4L3 8M7 4L11 8"></path>
+            <path d="M17 8V20M17 20L21 16M17 20L13 16"></path>
+          </svg>
+        </button>
+
+        <div class="campo-grupo">
+          <label for="monedaDestino">A</label>
+          <select id="monedaDestino">
+            <option value="USD">🇺🇸 USD - Dólar Estadounidense</option>
+            <option value="ARS" selected>🇦🇷 ARS - Peso Argentino</option>
+            <option value="EUR">🇪🇺 EUR - Euro</option>
+            <option value="BRL">🇧🇷 BRL - Real Brasileño</option>
+            <option value="MXN">🇲🇽 MXN - Peso Mexicano</option>
+            <option value="CLP">🇨🇱 CLP - Peso Chileno</option>
+            <option value="UYU">🇺🇾 UYU - Peso Uruguayo</option>
+            <option value="GBP">🇬🇧 GBP - Libra Esterlina</option>
+            <option value="JPY">🇯🇵 JPY - Yen Japonés</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Caja de resultado -->
+      <div class="caja-resultado">
+        <p id="textoDetalle" class="detalle-conversion">100 USD =</p>
+        <div id="textoResultado" class="valor-resultado">105.000,00 ARS</div>
+        <p id="tasaUnitaria" class="tasa-info">1 USD = 1.050,00 ARS</p>
+      </div>
+
+      <!-- Montos rápidos -->
+      <div class="atajos-monto">
+        <button type="button" class="btn-atajo" data-monto="1">1</button>
+        <button type="button" class="btn-atajo" data-monto="10">10</button>
+        <button type="button" class="btn-atajo" data-monto="100">100</button>
+        <button type="button" class="btn-atajo" data-monto="500">500</button>
+        <button type="button" class="btn-atajo" data-monto="1000">1.000</button>
+      </div>
+
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
